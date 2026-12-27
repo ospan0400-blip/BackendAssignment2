@@ -5,7 +5,7 @@ import {
   addTask,
   editTask,
   removeTask,
-} from '../controllers/tasks.controller.js';
+} from '../controllers/task.controller.js';
 
 const router = Router();
 

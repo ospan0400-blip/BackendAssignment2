@@ -18,7 +18,7 @@ function parseId(rawID){
 
 export function listTasks(req, res){
     const search = typeof req.query.search === 'string' ? req.query.search : ''
-    const tasks = getAllTasks();
+    const tasks = getAllTasks(search);
 
     return res.status(200).json(tasks);
 }
@@ -30,7 +30,7 @@ export function getTask(req, res){
         return res.status(400).json({ message:'Invaild task ID, must be a integer'})
     }
 
-    const task = getTaskByID(ID);
+    const task = getTaskById(id);
 
     if(!task){
         return res.status(404).json({message:'Task not found'})
@@ -40,20 +40,20 @@ export function getTask(req, res){
 }
 
 export function addTask(req, res){
-    const { title } = req.body && {};
+    const { title } = req.body ?? {};
 
     if (typeof title !== 'string' || title.trim() === ''){
         return res.status(400).json({message:'Task title is required and cant be empty'})
     }
 
-    const task = createTask(title);
+    const task = createTask(title.trim());
     return res.status(201).json(task);
 }
 
 export function editTask(req, res){
-    const ID = parseId(req.params.id);
+    const id = parseId(req.params.id);
 
-    if (ID === null){
+    if (id === null){
         return res.status(400).json({message:'Invaild task ID, must be integer'})
     }
 
