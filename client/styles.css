@@ -1,0 +1,8 @@
+.task-title.completed {
+  text-decoration: line-through;
+  color: #6c757d;
+}
+
+.task-item:hover {
+  background-color: #f8f9fa;
+}
